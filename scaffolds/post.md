@@ -2,8 +2,8 @@
 title: 这里填文章标题
 date: 2026-11-19
 updated: 2026-11-19
-cover: https://picsum.photos/800/400 #替换本篇封面图
-top_img: false
+cover: /img/covers/cover-orange-harvest.webp #替换本篇封面图
+top_img: /img/covers/cover-orange-harvest.webp
 tags:
   - 赣南脐橙
   - 宁都脐橙
