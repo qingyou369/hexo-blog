@@ -338,12 +338,15 @@ hexo.extend.filter.register('after_render:html', function (str, data) {
     str = str.replace(/(<meta\s+property=["']article:tag["']\s+content=["'])[^"']*(["'])/gi, '$1' + tags + '$2');
   }
 
-   // 5. robots meta：
-  //    归档 / 标签 / 分类等聚合列表页 → noindex,follow（薄页不进索引，仍允许爬虫跟随内链）
+  // 5. robots meta：
+  //    归档/标签/分类聚合页、404 无效页 → noindex,follow（薄页/无效页不进索引，仍允许跟随内链）
   //    文章页与独立页（/about/ /buy/ /cards/ /orange/ 等）→ index,follow，允许大图预览
   const listPath = String(page.path || '');
+  const typeMatch = str.match(/id="page-type" value="([^"]+)"/);
+  const pageType = typeMatch ? typeMatch[1] : '';
   const isListPage = /^(archives|tags|categories)(\/|\/index\.html|$)/.test(listPath);
-  const robotsContent = isListPage
+  const is404 = page.layout === '404' || page.layout === '404.html' || pageType === '404';
+  const robotsContent = (isListPage || is404)
     ? 'noindex,follow'
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
   if (!/<meta\s+name=["']robots["']/i.test(str)) {
@@ -352,6 +355,7 @@ hexo.extend.filter.register('after_render:html', function (str, data) {
       '<meta name="robots" content="' + robotsContent + '">\n</head>'
     );
   }
+
 
   // 6a. 正文占位图替换：picsum / dmoe 随机图统一换成真实封面，避免内容与图不符
   str = str.replace(

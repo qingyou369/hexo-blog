@@ -14,7 +14,7 @@ timezone: Asia/Shanghai
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: https://jisou.dpdns.org/
+url: https://jisou.dpdns.org
 # 注释掉原来默认
 # permalink: :year/:month/:day/:title/
 permalink: posts/:nanoid/
@@ -129,3 +129,10 @@ seo_enhance:
   brand: 极搜
   author: 小橙崽
   author_url: /about/
+
+  # Sitemap：标签/分类聚合页不进站点地图
+sitemap:
+  path: sitemap.xml
+  tags: false
+  categories: false
+

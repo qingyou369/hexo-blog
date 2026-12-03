@@ -1,0 +1,40 @@
+// ============================================================
+// clean-sitemap.js —— 生成后清洗 sitemap.xml / baidusitemap.xml
+// 作用：
+//   1. 剔除已 noindex 的聚合页（归档 / 标签 / 分类及其子页）
+//   2. 修复百度地图 URL 域名后的双斜杠（//posts/ → /posts/）
+// 位置：仓库根目录 scripts/ 下，无需改其他文件
+// ============================================================
+
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+
+// 聚合页路径前缀：/archives/ /tags/ /categories/ 及各自子页
+const BAD_PATH = /\/(archives|tags|categories)(\/|$)/;
+
+function cleanFile(filePath) {
+  if (!fs.existsSync(filePath)) return;
+  let xml = fs.readFileSync(filePath, 'utf-8');
+
+  // 1. 修双斜杠：https://host//xxx → https://host/xxx
+  xml = xml.replace(/(https?:\/\/[^/]+)\/\//g, '$1/');
+
+  // 2. 剔除聚合页条目（按 <url>...</url> 整块处理）
+  xml = xml.replace(/<url>[\s\S]*?<\/url>/g, function (block) {
+    const m = block.match(/<loc>([^<]*)<\/loc>/);
+    if (!m) return block;
+    const pathPart = m[1].replace(/^https?:\/\/[^/]*/, '');
+    return BAD_PATH.test(pathPart) ? '' : block;
+  });
+
+  fs.writeFileSync(filePath, xml);
+}
+
+hexo.extend.filter.register('after_generate', function () {
+  const pubDir = hexo.public_dir;
+  ['sitemap.xml', 'baidusitemap.xml'].forEach(function (f) {
+    cleanFile(path.join(pubDir, f));
+  });
+});
