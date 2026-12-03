@@ -1,11 +1,15 @@
 menu:
-    首页: / || anzhiyu-icon-house
-    归档: /archives/ || anzhiyu-icon-box-archive
-    资源:
-      工具: /tools/ || anzhiyu-icon-wrench
-      教程: /tutorial/ || anzhiyu-icon-book  
-    关于我: /about/ || anzhiyu-icon-user
-    赣南脐橙: /orange/ || anzhiyu-icon-orange
+  首页: / || anzhiyu-icon-house
+  归档: /archives/ || anzhiyu-icon-box-archive
+  资源:
+    工具: /tools/ || anzhiyu-icon-wrench
+    教程: /tutorial/ || anzhiyu-icon-book
+  赣南脐橙:
+    果园: /orange/ || anzhiyu-icon-orange
+    购买: /buy/ || anzhiyu-icon-orange
+    速查卡: /cards/ || anzhiyu-icon-book
+  关于我: /about/ || anzhiyu-icon-user
+
 
 # nav相关配置
 nav:

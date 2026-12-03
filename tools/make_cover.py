@@ -39,11 +39,11 @@ html,body{{background:#ffffff}}
   background:radial-gradient(circle,#FFCC96 0%,transparent 68%)}}
 .bar{{position:absolute;left:0;top:0;width:14px;height:630px;
   background:linear-gradient(180deg,#FF7A18,#FFB067)}}
-.left{{position:absolute;left:96px;top:66px;width:640px}}
+.left{{position:absolute;left:96px;top:66px;width:680px}}
 .tag{{display:inline-block;font-size:22px;letter-spacing:1px;color:#B4501A;
   background:#FFFFFFB8;border:1.5px solid #FFC79A;border-radius:999px;padding:7px 20px}}
 .title{{margin-top:30px;font-size:{tsize}px;font-weight:800;line-height:1.22;
-  letter-spacing:-0.5px;max-width:640px;text-shadow:0 2px 0 #ffffff70}}
+  letter-spacing:-0.5px;max-width:680px;text-shadow:0 2px 0 #ffffff70}}
 .sub{{margin-top:20px;font-size:28px;color:#9A5C2E;letter-spacing:0.5px}}
 .right{{position:absolute;right:74px;top:152px;width:352px}}
 .item{{display:flex;align-items:center;gap:14px;background:#FFFFFFE6;border:1px solid #FFD9B8;
@@ -117,7 +117,10 @@ def main():
     else:
         chipshtml = ''
 
-    html = HTML.format(tsize=tsize, tag=a.tag, title=a.title, subhtml=subhtml, chipshtml=chipshtml)
+    # 标题里用 \n 可以强制换行，避免出现"差在 / 哪?"这种单字掉行
+    title_html = a.title.replace('\\n', '<br>')
+
+    html = HTML.format(tsize=tsize, tag=a.tag, title=title_html, subhtml=subhtml, chipshtml=chipshtml)
 
     ch = find_chromium()
     if not ch:
