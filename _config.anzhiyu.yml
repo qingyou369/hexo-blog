@@ -1243,6 +1243,7 @@ inject:
   head:
     - <meta name="description" content="工具教程笔记，江西赣南脐橙宁都现摘现发，正宗赣南脐橙">
     - <meta name="keywords" content="赣南脐橙,宁都脐橙,脐橙,教程,工具,hexo">
+    - <link rel="stylesheet" href="/css/custom.css" media="defer" onload="this.media='all'">
     # 自定义css
     # - <link rel="stylesheet" href="/css/custom.css" media="defer" onload="this.media='all'">
 

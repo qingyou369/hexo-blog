@@ -65,15 +65,6 @@ function strip(html) {
     .trim();
 }
 
-function cleanDesc(text) {
-  let t = strip(String(text || ''));
-  t = t.replace(/^[\s\-—>#*\/"'“]*一?句?话?结论[\s*]*[：:]\s*/, '');
-  t = t.split(/faq[\s:：]/)[0];
-  t = t.split(/keywords[\s:：]/)[0];
-  t = t.replace(/\s+/g, ' ').trim();
-  return t;
-}
-
 function truncate(str, n) {
   if (!str) return '';
   return str.length > n ? str.slice(0, n - 1) + '…' : str;
@@ -140,7 +131,9 @@ function iso(d) {
 }
 
 function names(list) {
-  return (list || []).map(function (x) { return typeof x === 'string' ? x : (x && x.name) || ''; }).filter(Boolean);
+  if (!list) return [];
+  if (typeof list.toArray === 'function') list = list.toArray();
+  return Array.prototype.slice.call(list).map(function (x) { return typeof x === 'string' ? x : (x && x.name) || ''; }).filter(Boolean);
 }
 
 function buildPost(page, c) {
@@ -270,7 +263,11 @@ hexo.extend.filter.register('after_render:html', function (str, data) {
   if (!page || page.layout === false) return str;
 
   const isPost = !!page.__post || page.layout === 'post';
-  const isHome = !!page.__index;
+  const pPath0 = String(page.path || '');
+  // 首页判断多字段兜底：不同 Hexo/主题版本首页标记字段可能是 __index / is_home / layout / path
+  const isHome = !!page.__index || !!(data && data.is_home) ||
+    page.layout === 'home' || page.layout === 'index' ||
+    pPath0 === 'index.html' || pPath0 === '/';
   const isOrange = /orange\//.test(page.path || '');
 
   // 1. 清掉主题自带的半成品 JSON-LD（尤其 image 是 "https://xxx替换…" 的）
@@ -356,7 +353,6 @@ hexo.extend.filter.register('after_render:html', function (str, data) {
     );
   }
 
-
   // 6a. 正文占位图替换：picsum / dmoe 随机图统一换成真实封面，避免内容与图不符
   str = str.replace(
     /(<img\b[^>]*\bsrc=["'])(https?:\/\/(?:picsum\.photos|www\.dmoe\.cc|api\.dmoe\.cc)[^"']*)(["'])/gi,
@@ -387,7 +383,8 @@ hexo.extend.filter.register('after_render:html', function (str, data) {
 
   // 7b. 首页静态内容：anzhiyu 首页是 JS 渲染，静态 HTML 里没有 H1、没有正文、没有内链，
   //     百度和 Bing 抓不到内容。补一个可见的站点简介块（含 H1 + 最新文章内链）。
-  if (isHome) {
+  if (isHome && !/seo-home-intro/.test(str)) {
+    try {
     let latest = [];
     try {
       latest = hexo.locals.get('posts').toArray().slice(0, 8);
@@ -395,7 +392,7 @@ hexo.extend.filter.register('after_render:html', function (str, data) {
     const listHtml = latest.length
       ? '<ul style="list-style:none;padding:0;margin:14px 0 0">' +
         latest.map(function (p) {
-          const desc = truncate(cleanDesc(p.description || p.excerpt || p.content), 120);
+          const desc = truncate(strip(p.excerpt || p.content), 120);
           const cat = (p.categories && p.categories.length) ? names(p.categories).join(' / ') : '';
           const day = iso(p.date).slice(0, 10);
           return '<li style="margin:0 0 14px">' +
@@ -417,14 +414,12 @@ hexo.extend.filter.register('after_render:html', function (str, data) {
       '挑选看果径与果皮毛孔，同大小掂重量最准；储存讲通风单层摊放，冰箱冷藏反而失水；' +
       '礼盒按 75–85mm 果径最稳妥。教程部分只写跑通过的流程，Kaggle 免费 GPU 跑 ComfyUI、' +
       'MiniMax-H3 与多图生成短视频都有完整步骤与踩坑记录。</p>' +
-      '<div style="display:flex;gap:12px;margin:16px 0 6px;flex-wrap:wrap">' +
-      '<a href="' + SITE + '/orange/" style="flex:1;min-width:220px;padding:14px 16px;border-radius:10px;background:#fff8f0;border:1px solid #f1ddc8;text-decoration:none;color:#8a4a26;font-weight:600;font-size:14px">赣南脐橙专栏' +
-      '<span style="display:block;font-weight:400;font-size:12px;color:#9a7b62;margin-top:5px;line-height:1.6">挑选 · 储存 · 礼盒 · 采摘实录，附果径分级表与实测区间</span></a>' +
-      '<a href="' + SITE + '/tutorial/" style="flex:1;min-width:220px;padding:14px 16px;border-radius:10px;background:#fff8f0;border:1px solid #f1ddc8;text-decoration:none;color:#8a4a26;font-weight:600;font-size:14px">AI 工具实操' +
-      '<span style="display:block;font-weight:400;font-size:12px;color:#9a7b62;margin-top:5px;line-height:1.6">Kaggle 免费 GPU · ComfyUI 生图 · MiniMax 生视频</span></a>' +
-      '</div>' +
-            listHtml + '</section>';
-    str = str.replace(/<\/body>/i, intro + '\n</body>');
+      listHtml + '</section>';
+    if (/<\/body>/i.test(str)) str = str.replace(/<\/body>/i, intro + '\n</body>');
+    else str += '\n' + intro;
+    } catch (e) {
+      if (hexo.log && hexo.log.error) hexo.log.error('[seo-enhance] 首页简介块注入失败:', e);
+    }
   }
 
   // 8. meta description / keywords 去重：主题与主题配置可能各输出一条，统一成唯一一条
@@ -439,7 +434,7 @@ hexo.extend.filter.register('after_render:html', function (str, data) {
   }
   const metaDesc = pageDesc
     ? sanitize(pageDesc)
-    : (isPost ? truncate(cleanDesc(page.excerpt || page.content), 155) : sanitize(hexo.config.description || ''));
+    : (isPost ? truncate(strip(page.excerpt || page.content), 155) : sanitize(hexo.config.description || ''));
   const metaKw = (isPost && page.tags && page.tags.length)
     ? names(page.tags).join(',')
     : sanitize(hexo.config.keywords || '');
