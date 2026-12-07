@@ -1,5 +1,5 @@
 ---
-title: 工具
+title: 工具 | 免费 GPU、AI 绘图与建站工具清单
 description: 本站在用的提效工具清单：免费 GPU 平台、AI 绘图与视频工具、建站与图床服务，每项都附实际使用场景与替代方案。
 date: 2026-11-18
 type: tools

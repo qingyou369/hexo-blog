@@ -1,5 +1,5 @@
 ---
-title: 教程
+title: 教程 | Kaggle 免费 GPU 跑 ComfyUI 与 MiniMax 实操
 date: 2026-11-18
 type: tutorial
 aside: true
