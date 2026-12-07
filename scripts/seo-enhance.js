@@ -271,7 +271,7 @@ hexo.extend.filter.register('after_render:html', function (str, data) {
   const isOrange = /orange\//.test(page.path || '');
 
   // 1. 清掉主题自带的半成品 JSON-LD（尤其 image 是 "https://xxx替换…" 的）
-  str = str.replace(/<script[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
+  str = str.replace(/(<!--\s*seo-jsonld:start\s*-->[\s\S]*?<!--\s*seo-jsonld:end\s*-->)|<script[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, function (m) { return /seo-jsonld:start/i.test(m) ? m : ''; });
 
   // 2. 结构化数据
   const blocks = [];
