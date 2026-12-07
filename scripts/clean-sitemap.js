@@ -10,6 +10,8 @@
 const SITE = (hexo.config.url || '').replace(/\/+$/, '');
 // 聚合页路径：archives / tags / categories 主页及子页
 const BAD = /^\/?(archives|tags|categories|404)(\/|$)/;
+// 静态资源扩展名：CSS/JS/图片/字体/音视频等不进 sitemap（不含 html，避免误杀文章页）
+const ASSET = /\.(css|js|json|xml|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|mp4|mp3|pdf|txt|zip)$/i;
 
 function ts(x) {
   const d = x.updated || x.date || new Date();
@@ -30,7 +32,9 @@ function collect(locals) {
     .filter(function (p) {
       if (!p) return false;
       if (p.layout === '404') return false;
-      return !BAD.test(String(p.path || ''));
+      const path = String(p.path || '');
+      if (ASSET.test(path)) return false;
+      return !BAD.test(path);
     })
     .sort(function (a, b) { return ts(b) - ts(a); })
     .map(entry);
