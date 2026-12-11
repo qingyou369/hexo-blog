@@ -1,3 +1,4 @@
+---
 title: 赣南脐橙多少钱一斤？2026 产季真实价格表
 permalink: posts/gannan-qicheng-duoshao-qian-yi-jin/
 categories: 赣南脐橙
@@ -9,7 +10,7 @@ tags:
 description: >-
   赣南脐橙 2026 产季按斤折算多少钱：精品果 75–90mm 合 7–13 元/斤，标准中果 70–74mm 合 6–12
   元/斤，差价主要来自运费档位。文中给出普邮与顺丰京东两套完整价目与每斤折算。
-cover: /img/covers/cover-orange-month.webp
+cover: /img/covers/cover-orange-price.webp
 faq:
   - q: 赣南脐橙多少钱一斤？
     a: >-

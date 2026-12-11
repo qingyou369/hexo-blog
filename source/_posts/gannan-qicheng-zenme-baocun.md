@@ -1,3 +1,4 @@
+---
 title: 赣南脐橙怎么保存？室温、冷藏、送礼三种场景时间表
 permalink: posts/gannan-qicheng-zenme-baocun/
 categories: 赣南脐橙
@@ -9,7 +10,7 @@ tags:
 description: >-
   赣南脐橙不洗、不密封、不闷袋，阴凉通风处室温可放 1–2 周，冰箱冷藏 3–4
   周。本文给出室温、冷藏、送礼三种场景的具体做法与时间表，附坏果识别和太酸的处理办法。
-cover: /img/covers/cover-orange-month.webp
+cover: /img/covers/cover-orange-storage.webp
 faq:
   - q: 赣南脐橙能放多久？
     a: 阴凉通风的室温下大概 1 到 2 周，冰箱冷藏 3 到 4 周。不打蜡的果子比商超打蜡果保质期短，建议两周内吃完风味最好。

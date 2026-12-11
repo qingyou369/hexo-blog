@@ -1,3 +1,4 @@
+---
 title: 赣南脐橙收购商怎么分级定价？果农视角的 5 个指标
 permalink: posts/gannan-qicheng-shougoushang-fenji-dingjia/
 description: 赣南脐橙收购商按 5 个指标分级定价：果径、糖度、果面、次果率、装箱成熟度。附 2026 产季本地收购价区间、议价要点和果农最容易吃亏的三个地方。
@@ -6,6 +7,12 @@ top_img: /img/covers/cover-orange-buyer.webp
 comments: true
 nanoid: B_VGdwNQ
 date: 2026-11-29 08:00:00
+tags:
+  - 赣南脐橙
+  - 脐橙收购
+  - 果农实录
+  - 分级定价
+categories: 赣南脐橙
 ---
 
 **结论：收购商收果不看你种得多好，只看 5 个能当场量出来的指标——果径、糖度、果面、次果率、装箱成熟度。同样是赣南脐橙，5 个指标差一档，收购价能差 0.5–1 元/斤；4 万斤的园子，这一档就是两三万。**
