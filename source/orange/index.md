@@ -16,9 +16,9 @@ description: 江西赣州宁都自家果园正宗赣南脐橙，自然成熟不�
 {% endnote %}
 
 {% gallery %}
-/img/posts/ai-xuanchuan/tree-oranges.webp
-/img/posts/ai-xuanchuan/crate-harvest.webp
-/img/posts/ai-xuanchuan/basket-closeup.webp
+![](/img/posts/ai-xuanchuan/tree-oranges.webp)
+![](/img/posts/ai-xuanchuan/crate-harvest.webp)
+![](/img/posts/ai-xuanchuan/basket-closeup.webp)
 {% endgallery %}
 
 ## 🍊关于果园
@@ -30,18 +30,18 @@ description: 江西赣州宁都自家果园正宗赣南脐橙，自然成熟不�
 {% note info %}
 📅成熟周期：每年11月‑次年1月，自然成熟、不催熟
 📦规格：中大果礼盒装、家庭实惠装
-📍产地：**江西省赣州市宁都县**
+📍产地：<strong>江西省赣州市宁都县</strong>
 {% endnote %}
 
 ## 买之前，先把这三件事弄清楚
 
-大多数人买脐橙踩的坑，不是买贵了，是**买之前没弄清三件最简单的事**：
+大多数人买脐橙踩的坑，不是买贵了，是<strong>买之前没弄清三件最简单的事</strong>：
 
-**一、什么价算合理。**同一个“10 斤装”，果径差 5 毫米，价格能差三十块。所以先看你拿到的是精品果还是中果，再看含不含运费。宁都产地今年的实际区间我写在 [赣南脐橙多少钱一斤](/posts/gannan-qicheng-duoshao-qian-yi-jin/) 里，含普邮和顺丰两套价。
+<strong>一、什么价算合理。</strong>同一个“10 斤装”，果径差 5 毫米，价格能差三十块。所以先看你拿到的是精品果还是中果，再看含不含运费。宁都产地今年的实际区间我写在 [赣南脐橙多少钱一斤](/posts/gannan-qicheng-duoshao-qian-yi-jin/) 里，含普邮和顺丰两套价。
 
-**二、果子有多大。**“大果”这两个字没有任何约束力。精品果单果 230–280g，中果 180–220g，10 斤装分别装 18–22 颗和 23–27 颗——同样十斤，差五颗。果径怎么核，看 [果径规格怎么选](/posts/gannan-qicheng-guojing-guige-zenme-xuan/)。
+<strong>二、果子有多大。</strong>“大果”这两个字没有任何约束力。精品果单果 230–280g，中果 180–220g，10 斤装分别装 18–22 颗和 23–27 颗——同样十斤，差五颗。果径怎么核，看 [果径规格怎么选](/posts/gannan-qicheng-guojing-guige-zenme-xuan/)。
 
-**三、能放多久。**脐橙是耐放的，但不是无限放。常温、冷藏、保鲜袋、冷库四档的时间差别很大，具体表在 [怎么保存](/posts/gannan-qicheng-zenme-baocun/)。
+<strong>三、能放多久。</strong>脐橙是耐放的，但不是无限放。常温、冷藏、保鲜袋、冷库四档的时间差别很大，具体表在 [怎么保存](/posts/gannan-qicheng-zenme-baocun/)。
 
 这三件弄清了，剩下的都是细节。
 
@@ -71,7 +71,7 @@ description: 江西赣州宁都自家果园正宗赣南脐橙，自然成熟不�
 
 按“买之前 → 买 → 收到之后”的顺序排，你要的答案大概就在前三篇里。
 
-**买之前搞清楚价格和规格**
+<strong>买之前搞清楚价格和规格</strong>
 
 - [赣南脐橙多少钱一斤？2026 产季真实价格表](/posts/gannan-qicheng-duoshao-qian-yi-jin/)
 - [脐橙果径 70–74mm 和 75–90mm 差在哪？10 斤装怎么选不踩坑](/posts/gannan-qicheng-guojing-guige-zenme-xuan/)
@@ -79,17 +79,17 @@ description: 江西赣州宁都自家果园正宗赣南脐橙，自然成熟不�
 - [赣南脐橙、湖南脐橙、湖北脐橙怎么区分？四个细节一辨就准](/posts/gannan-vs-hunan-hubei-orange/)
 - [赣南脐橙几月份成熟最好吃？从 11 月到次年 3 月的口感时间表](/posts/gannan-qicheng-jige-yue-zuihao-chi/)
 
-**买的时候看怎么分级、怎么装箱**
+<strong>买的时候看怎么分级、怎么装箱</strong>
 
 - [赣南脐橙收购商怎么分级定价？果农视角的 5 个指标](/posts/gannan-qicheng-shougoushang-fenji-dingjia/)
 - [赣南脐橙礼盒送礼攻略｜怎么选、适合送谁、避坑要点](/posts/gannan-qicheng-lihe-songli/)
 
-**收到之后怎么吃、怎么存**
+<strong>收到之后怎么吃、怎么存</strong>
 
 - [赣南脐橙吃法与储存进阶技巧](/posts/gannan-qicheng-chifa-yuchucun/)
 - [赣南脐橙怎么保存？室温、冷藏、送礼三种场景时间表](/posts/gannan-qicheng-zenme-baocun/)
 
-**果园现场记录**
+<strong>果园现场记录</strong>
 
 - [宁都赣南脐橙成熟采摘现场记录](/posts/gannan-qicheng-caizhai-jilu/)
 
