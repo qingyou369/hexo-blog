@@ -34,7 +34,8 @@ hexo.extend.filter.register('after_render:html', function (str, data) {
   var all = [];
   try {
     all = hexo.locals.get('posts').toArray()
-      .filter(function (x) { return x.published !== false; });
+      .filter(function (x) { return x.published !== false; })
+      .sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
   } catch (e) { all = []; }
   var posts = all.slice(0, 8);
 
@@ -47,8 +48,10 @@ hexo.extend.filter.register('after_render:html', function (str, data) {
       if (list && list.length) cat = list[0].name || '';
     } catch (e) { cat = ''; }
     var meta = (cat ? esc(cat) + ' · ' : '') + day(post.date);
+    var url = (post.path || '').replace(/^\/+/, '');
+    if (url && url.charAt(url.length - 1) !== '/') url += '/';
     return '<li style="margin:0 0 12px">' +
-      '<a href="' + esc(post.path ? '/' + post.path : '#') + '" style="font-weight:600;color:#1f2328;text-decoration:none">' +
+      '<a href="' + esc(url ? '/' + url : '#') + '" style="font-weight:600;color:#1f2328;text-decoration:none">' +
       esc(post.title) + '</a>' +
       '<span style="margin:0 8px;color:#9aa3af;font-size:12px">' + meta + '</span>' +
       '</li>';
