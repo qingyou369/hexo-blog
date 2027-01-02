@@ -19,7 +19,7 @@ const ENDPOINT_HOST = 'api.indexnow.org';
 const ENDPOINT_PATH = '/indexnow';
 
 // 额外页（不在 posts 里但值得收录的）
-const EXTRA_PATHS = ['about/', 'orange/', 'tutorial/', 'archives/', 'tags/', 'categories/'];
+const EXTRA_PATHS = ['about/', 'orange/', 'tutorial/', 'tools/', 'cards/', 'links/', 'buy/', 'archives/', 'tags/', 'categories/'];
 
 /* ---------- 1. 生成 key 文件 ---------- */
 hexo.extend.generator.register('indexnow_keyfile', function () {
